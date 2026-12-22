@@ -1,0 +1,3 @@
+import {test,expect} from 'vitest';
+import {latestRequest} from './safety';
+test('slow earlier selection cannot overwrite newer rooms or loading state',async()=>{const gate=latestRequest();let resolveOld!:(v:string)=>void;const old=new Promise<string>(r=>{resolveOld=r});let displayed='';let finishes=0;const publish=(v:string)=>{displayed=v};const fail=()=>{throw Error('unexpected failure')};const finish=()=>{finishes++};const pending=gate.run(()=>old,publish,fail,finish);await gate.run(async()=> 'new rooms',publish,fail,finish);resolveOld('old rooms');await pending;expect(displayed).toBe('new rooms');expect(finishes).toBe(1)});

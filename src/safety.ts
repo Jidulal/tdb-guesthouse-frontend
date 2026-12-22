@@ -1,0 +1,2 @@
+// Only the most recent request may publish its result or error.
+export function latestRequest(){let generation=0;return {invalidate(){generation++},async run<T>(load:()=>Promise<T>,success:(value:T)=>void,failure:(error:unknown)=>void,finish:()=>void){const id=++generation;try{const value=await load();if(id===generation)success(value)}catch(error){if(id===generation)failure(error)}finally{if(id===generation)finish()}}}}
