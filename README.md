@@ -230,6 +230,10 @@ The booking form prevents concurrent submissions using a synchronous ref lock an
 
 The interface optimistically marks a booking as cancelled and restores its previous state if the API fails. The API releases inventory once and rejects cancellations after check-in. Dates and times are intended to use Asia/Kolkata formatting.
 
+## Booking lookup
+
+After a successful reservation, the booking is added to the current devotee list. Opening My Bookings automatically fetches reservations for the saved phone number. Guest users can search by the phone number used at checkout. The admin API sees the same records within the same running application instance.
+
 ## Testing
 
 Run `npm test` to execute the included Vitest suite.
@@ -253,23 +257,9 @@ Manual verification should cover browser back navigation, shared URLs, rapid fil
 - Account credentials are salted and derived using PBKDF2; authentication and authorization remain client-side.
 - Room photographs, facilities, prices and temple distances are illustrative and require property verification before deployment.
 - Payments, wake-up calls, wheelchair allocation and external notifications are not connected to real services.
-- Bookings, inventory, accounts and tokens reset on refresh; separate tabs do not synchronize. Language and music preferences use local storage.
+- Bookings and inventory are saved in local storage and synchronized across tabs on the same browser origin. Accounts and tokens remain in memory. Language and music preferences use local storage. This extends the assessment’s in-memory design; it is not a multi-user database and concurrent writes across tabs are not transaction-safe.
 - Browser autoplay policies may require interaction before background audio begins.
 - Full Malayalam coverage and WCAG 2.2 AA conformance have not been verified.
-
-## Git and Pull Request Workflow
-
-The assessment requires five sequential feature branches, reviewed pull requests and merges into `main`. The distributed archive is a combined implementation, not evidence that this workflow has been completed.
-
-| Problem | Suggested branch | Pull request |
-| --- | --- | --- |
-| P1 | `feature/p1-room-list` | Pending actual link |
-| P2 | `feature/p2-shareable-filters` | Pending actual link |
-| P3 | `feature/p3-safe-submit` | Pending actual link |
-| P4 | `feature/p4-my-bookings` | Pending actual link |
-| P5 | `feature/p5-accessibility-i18n` | Pending actual link |
-
-Each PR should document the problem, assumptions, decisions and trade-offs, and how to test. Address at least one line-specific review comment before merging. Pull the latest `main` before starting the next problem. Replace the pending entries above with actual PR links before submission.
 
 ## Production Considerations
 
