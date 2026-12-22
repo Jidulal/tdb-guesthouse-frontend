@@ -6,7 +6,7 @@ export type Booking=Request & {id:string;room:Room;status:'Confirmed'|'Cancelled
 const rooms:Room[]=houses.flatMap(h=>dates.flatMap((date,d)=>['Standard','Deluxe','Family'].map((name,i)=>({id:`${h.id}-${date}-${i}`,house:h.id,date,name,ml:['സാധാരണ','ഡീലക്സ്','കുടുംബ മുറി'][i],total:12,remaining:(d+i)%5===4?0:8-i,checkIn:`${date}T${d===0&&i===0?'00':'18'}:00:00+05:30`}))));
 const bookings:Booking[]=[]; let failureRate=.2; let delay=true;
 export function configure(rate:number,networkDelay=true){failureRate=rate;delay=networkDelay;}
-async function network<T>(fn:()=>T,after=false):Promise<T>{if(delay)await new Promise(r=>setTimeout(r,200+Math.random()*1300));if(!after&&Math.random()<failureRate)throw Error('Network error');const result=fn();if(after&&Math.random()<failureRate)throw Error('Response lost');return structuredClone(result);}
+export async function network<T>(fn:()=>T,after=false):Promise<T>{if(delay)await new Promise(r=>setTimeout(r,200+Math.random()*1300));if(!after&&Math.random()<failureRate)throw Error('Network error');const result=fn();if(after&&Math.random()<failureRate)throw Error('Response lost');return structuredClone(result);}
 export const expired=(r:Room)=>Date.parse(r.checkIn)<=Date.now();
 export const getGuestHouses=()=>network(()=>houses);
 export const getRooms=(house:string,date:string)=>network(()=>rooms.filter(r=>(house==='all'||r.house===house)&&r.date===date));
